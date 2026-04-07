@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry My Wife Sana ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+h1 {
+    color: white;
+    font-size: 2.5em;
+}
+
+p {
+    color: white;
+    font-size: 1.3em;
+    padding: 0 20px;
+}
+
+img {
+    width: 260px;
+    border-radius: 25px;
+    margin-top: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.7);
+    transition: 0.5s;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4e6a;
+}
+
+#noBtn {
+    background: black;
+    color: white;
+    position: absolute;
+}
+
+.musicBtn {
+    background: #fff;
+    color: #ff4e6a;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Sana... I'm Really Sorry Ammu Sayang 😔❤️</h1>
+
+    <img id="ourPhoto" src="photo_2026-04-07_19-01-34.jpg">
+
+    <p id="message">
+        I never meant to hurt you my baby... Please don't be angry my babyy❤️  
+        You are my everything ❤️
+    </p>
+
+    <h2 style="color:white;">Will you forgive me baby? 🥺</h2>
+
+    <button id="yesBtn" onclick="forgive()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😭</button>
+
+    <br><br>
+
+    <button class="musicBtn" onclick="playMusic()">Click to Play Song 🎵</button>
+
+    <audio id="bgm" loop>
+        <source src="that-was-not-to-hurt-you_8x6dHx1x.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+const messages = [
+    "Sana... I know I made a mistake 😔",
+    "Please don't stay mad at me 🥺",
+    "I miss you so much kutty ponne ❤️",
+    "You're my happiness forever baby ❤️",
+    "Forgive me please maa 😭"
+];
+
+let index = 0;
+
+setInterval(() => {
+    document.getElementById("message").innerText = messages[index];
+    index = (index + 1) % messages.length;
+}, 3000);
+
+// YES BUTTON
+function forgive() {
+    document.body.innerHTML = `
+        <h1 style="color:white; margin-top:100px;">
+        Thank you Babyy.. I love you so much Ammu Sayanggg  😭❤️<br>
+        I promise I won't do it again baby 💕
+        </h1>
+    `;
+}
+
+// NO BUTTON RUN AWAY
+let moves = 0;
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    moves++;
+
+    if (moves > 6) {
+        btn.style.display = "none";
+    }
+}
+
+// MUSIC FUNCTION
+function playMusic() {
+    const music = document.getElementById("bgm");
+    music.play();
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
